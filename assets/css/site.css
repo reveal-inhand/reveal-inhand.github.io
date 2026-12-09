@@ -95,19 +95,12 @@ sup.fn a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .vbtn:hover{background:rgba(210,210,215,.94)}
 .vbtn svg{width:16px;height:16px}
 .hero-stage .ph{container-type:inline-size}
-.buy{position:relative;margin:16px auto 0;width:min(620px, calc(100% - 8px));display:flex;align-items:center;gap:16px;padding:12px 12px 12px 22px;border-radius:30px;background:rgba(232,232,237,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.05)}
-.buy p{margin:0;font:600 14px/1.4 var(--text);letter-spacing:-.01em;color:var(--ink)}
-.buy p span{display:block;font-weight:400;color:var(--ink2)}
-.buy .cta{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:var(--accent);color:#fff;font:500 16px/1 var(--text);transition:background-color .2s}
-.buy .cta:hover{background:var(--accent-hover);text-decoration:none}
 @media (min-width:735px){
   .hero{padding-top:108px}
   .hero .eyebrow{font-size:23px}
   .hero-sub{font-size:21px;margin-top:20px}
-  .hero-stage{margin-top:32px}
+  .hero-stage{margin-top:32px;padding-bottom:64px}
   .hero-stage .ph{width:min(100%, 960px);margin-inline:auto}
-  .buy{margin-top:-36px}
-  .buy p{font-size:15px}
 }
 
 /* ---------- section heads with right link ---------- */
