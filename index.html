@@ -37,12 +37,11 @@
       <a href="#loop">How it works</a>
       <a href="#why">Controlled studies</a>
       <a href="#results">Cross-object results</a>
-      <a href="#side">Side by side</a>
       <a href="#faq">Questions</a>
       <a href="#cite">Paper and citation</a>
     </div>
   </div>
-  <a class="pill out hide-sm" href="paper/REVEAL.pdf" target="_blank" rel="noopener">Paper</a>
+  <a class="pill out" href="paper/REVEAL.pdf" target="_blank" rel="noopener">Paper</a>
   <a class="pill solid" href="media/real/film.mp4" data-film>Watch film</a>
 </nav>
 
@@ -53,7 +52,7 @@
   <div class="wrap">
     <p class="eyebrow rv">REVEAL</p>
     <h1 class="hx rv">Not a better goal. <br>A better view.</h1>
-    <p class="hero-sub rv">Agentic in-hand manipulation for visual exploration.</p>
+    <p class="hero-sub rv">REVEAL turns an object in hand to find a hidden mark, then presents the requested face to the camera.</p>
     <p class="hero-authors rv">Jiaju Yin*, Ke Zhang*, Zhenhui Zhang, Lixin Xu, Heng Zhang, Jie Tan, Xiyue Dong, Menghao Yin, Renjing Xu†</p>
   </div>
   <div class="wrap-mid hero-stage">
@@ -69,21 +68,33 @@
 <!-- HIGHLIGHTS -->
 <section class="sec band clip" id="highlights" aria-roledescription="carousel" aria-label="Highlights">
   <div class="wrap headrow">
-    <h2 class="hl-head rv">Get the highlights.</h2>
+    <h2 class="hl-head rv">From instruction to action.</h2>
     <a class="lnk rv" href="media/real/film.mp4" data-film>Watch the film <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.2 5.8v6.4l5-3.2z" fill="currentColor"/></svg></a>
   </div>
   <div class="track hl-track" id="hlTrack">
-    <article class="hcard" aria-roledescription="slide" aria-label="1 of 3" data-dwell="10">
-      <h3>Look before you present.<br>Bind hidden targets from fresh views.</h3>
-      <div class="ph media"><video class="hlv fit" src="media/clips/hl_explore.mp4" poster="media/clips/hl_explore_poster.jpg" loop muted playsinline preload="metadata" disablepictureinpicture aria-label="Agentic visual exploration choosing inspection rolls and binding targets."></video></div>
+    <article class="hcard" aria-roledescription="slide" aria-label="1 of 2, simulated letter cube" data-label="Letter cube">
+      <div class="hcopy">
+        <p class="eyebrow">Simulated letter cube</p>
+        <h3>Find the face marked T.</h3>
+        <p>The first view shows an R. The hand rolls the cube to inspect the red face. The new view reveals the T.</p>
+      </div>
+      <div class="ph media"><video class="hlv fit" src="media/clips/hl_explore.mp4" poster="media/clips/hl_explore_poster.jpg" muted playsinline preload="metadata" disablepictureinpicture aria-label="Two recorded observations show R on the blue face, then T on the red face after an inspection roll."></video></div>
+      <div class="hresult">
+        <p>Matched cube trials · Up to six calls per trial</p>
+        <dl><div><dt>Fresh views</dt><dd>32/40</dd></div><div><dt>Repeated first view</dt><dd>9/40</dd></div></dl>
+      </div>
     </article>
-    <article class="hcard" aria-roledescription="slide" aria-label="2 of 3" data-dwell="10">
-      <h3>Hold steady while the agent thinks.<br>Continuous RGB-D pose and waiting control.</h3>
-      <div class="ph media"><video class="hlv fit" src="media/clips/hl_control.mp4" poster="media/clips/hl_control_poster.jpg" loop muted playsinline preload="metadata" disablepictureinpicture aria-label="Continuous motor control loop bridging slow semantic reasoning and fast joint execution."></video></div>
-    </article>
-    <article class="hcard" aria-roledescription="slide" aria-label="3 of 3" data-dwell="12">
-      <h3>87.5% on a physical Revo3 hand.<br>Across dice, letter cube, marked ball, and duck.</h3>
-      <div class="ph media"><video class="hlv fit" src="media/real/dice.mp4" poster="media/real/dice_poster.jpg" loop muted playsinline preload="metadata" disablepictureinpicture aria-label="Physical Revo3 dexterous hand rotating a wooden dice to present the requested face."></video></div>
+    <article class="hcard hcard-die" aria-roledescription="slide" aria-label="2 of 2, physical die" data-label="Real die">
+      <div class="hcopy">
+        <p class="eyebrow">Physical Revo3 hand</p>
+        <h3>Turn the four-dot face up.</h3>
+        <p>Six pips face the camera at the start. Watch the fingertips roll the die and stop with four pips facing up.</p>
+      </div>
+      <div class="ph media"><video class="hlv fit" src="media/real/dice.mp4" poster="media/real/dice_poster.jpg" muted playsinline preload="metadata" disablepictureinpicture aria-label="A continuous real-hand trial showing the die turning from six pips to four and holding the final pose."></video></div>
+      <div class="hresult">
+        <p>Successful trials on the physical die</p>
+        <dl><div><dt>REVEAL</dt><dd>18/20</dd></div><div><dt>Fine-tuned VLM</dt><dd>14/20</dd></div></dl>
+      </div>
     </article>
   </div>
   <div class="pager-row">
@@ -99,8 +110,8 @@
   <div class="look-band">
     <div class="wrap-copy story-head">
       <p class="eyebrow rv">Physical Revo3 hand</p>
-      <h2 class="hx rv">Four objects. <br>One agentic loop.</h2>
-      <p class="lede rv">With a single RealSense D405 camera and an occlusion-robust RGB-D estimator, <b>REVEAL completes 70 of 80 real-hand trials (87.5%)</b>—more than 21 points above the strongest baseline.<sup class="fn"><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
+      <h2 class="hx rv">Four objects in hand.</h2>
+      <p class="lede rv">REVEAL completed <b>70 of 80 real-hand trials (87.5%)</b>. The strongest baseline completed 53. Each trial required the hand to hold the object and stop within 15° of the requested orientation.<sup class="fn"><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
     </div>
   </div>
   <div class="look-panel">
@@ -110,10 +121,10 @@
           <div class="chip" data-layer="dice" data-open>
             <button type="button" aria-pressed="true">
               <span class="ic"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-              Dice
+              Die
               <span class="badge">90%</span>
             </button>
-            <p><b>18/20 real trials</b> (vs. 14/20 fine-tuned). The agent rolls the wooden dice through finger occlusions, counts the exposed pips, binds the target face, and stops autonomously.</p>
+            <p>The target is a pip count. As the fingers turn the die, new faces come into view.</p>
           </div>
           <div class="chip" data-layer="cube">
             <button type="button" aria-pressed="false">
@@ -121,7 +132,7 @@
               Letter cube
               <span class="badge">90%</span>
             </button>
-            <p><b>18/20 real trials</b> (vs. 15/20 fine-tuned). Each fresh RGB image guides the next inspection roll until the requested letter appears and settles within 15°.</p>
+            <p>The hand presents the face marked B, then follows a second instruction to present C.</p>
           </div>
           <div class="chip" data-layer="ball">
             <button type="button" aria-pressed="false">
@@ -129,7 +140,7 @@
               Marked ball
               <span class="badge">95%</span>
             </button>
-            <p><b>19/20 real trials</b> (vs. 13/20 fine-tuned). Even on a symmetric sphere with subtle color-shape patches, REVEAL handles sequential language instructions without dropping.</p>
+            <p>Two blue markings share the ball. Their shapes distinguish the first target, a triangle, from the next, a circle.</p>
           </div>
           <div class="chip" data-layer="duck">
             <button type="button" aria-pressed="false">
@@ -137,37 +148,64 @@
               Duck
               <span class="badge">75%</span>
             </button>
-            <p><b>15/20 real trials</b> (vs. 11/20 fine-tuned). Asymmetric geometry makes the duck the hardest physical object for every method, yet REVEAL stays 20 points ahead.</p>
+            <p>The first instruction refers to the duck’s belly. The second asks the hand to point its beak to the right.</p>
           </div>
         </div>
         <p class="vw-desc" id="vwDesc" aria-live="polite"></p>
       </div>
       <div class="stage rv">
-        <p class="vw-key"><span id="stageTask">Instruction: Turn the four-dot face up.</span></p>
+        <div class="vw-key"><span>Instruction</span><p id="stageTask">Turn the four-dot face up.</p></div>
         <div class="ph vid" id="robotStage">
-          <video class="on" data-layer="dice" data-dur="10.85" src="media/real/dice.mp4" poster="media/real/dice_poster.jpg" loop muted playsinline preload="metadata" disablepictureinpicture aria-label="Real Revo3 hand rotating a dice to turn the four-dot face up."></video>
-          <video data-layer="cube" data-dur="12.60" src="media/real/cube.mp4" poster="media/real/cube_poster.jpg" loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true" aria-label="Real Revo3 hand rotating a letter cube to turn face B up."></video>
+          <video class="on" data-layer="dice" data-dur="4.93" src="media/real/dice.mp4" poster="media/real/dice_poster.jpg" loop muted playsinline preload="metadata" disablepictureinpicture aria-label="Real Revo3 hand turning the four-dot face of a die up."></video>
+          <video data-layer="cube" data-dur="12.60" src="media/real/cube.mp4" poster="media/real/cube_poster.jpg" loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true" aria-label="Real Revo3 hand presenting the B face, then the C face of a letter cube."></video>
           <video data-layer="ball" data-dur="26.05" src="media/real/ball.mp4" poster="media/real/ball_poster.jpg" loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true" aria-label="Real Revo3 hand rotating a marked ball for sequential language instructions."></video>
-          <video data-layer="duck" data-dur="12.00" src="media/real/duck.mp4" poster="media/real/duck_poster.jpg" loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true" aria-label="Real Revo3 hand rotating a rubber duck to turn its belly up."></video>
+          <video data-layer="duck" data-dur="12.00" src="media/real/duck.mp4" poster="media/real/duck_poster.jpg" loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true" aria-label="Real Revo3 hand turning the duck belly up, then pointing its beak to the right."></video>
         </div>
         <div class="stage-meta">
           <span id="stageRead">18/20 (90%) vs. 14/20 fine-tuned</span>
-          <span>Revo3 hand · RealSense D405 · Autonomous stop ≤ 15°</span>
+          <span>Revo3 hand · RealSense D405</span>
         </div>
       </div>
       <div class="vw-ctrl">
         <div class="scrub">
-          <output class="scrub-out" id="scrubOut" for="scrub"><span class="so-m">Dice</span> 0.0 s / 10.9 s</output>
+          <output class="scrub-out" id="scrubOut" for="scrub" aria-live="off"><span class="so-m">Die</span> 0.0 s / 4.9 s</output>
           <button class="scrub-play" id="scrubPlay" type="button" aria-label="Play clip">
             <svg viewBox="0 0 14 14" aria-hidden="true"><path id="scrubIcon" d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>
           </button>
           <div class="rail">
             <div class="rtrack" aria-hidden="true"><i id="rtrackFill"></i></div>
-            <input id="scrub" type="range" min="0" max="10.85" step="0.05" value="0" aria-label="Demo playback time">
+            <input id="scrub" type="range" min="0" max="4.93" step="0.05" value="0" aria-label="Demo playback time">
           </div>
         </div>
       </div>
     </div>
+    <details class="ftile">
+      <summary>Compare all four systems on the real hand</summary>
+      <div class="ftable-scroll">
+      <table class="ftable">
+        <caption>Physical Revo3 hand task completion (20 trials per object and method)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Object</th>
+            <th scope="col">Rule</th>
+            <th scope="col">Fine-tuned</th>
+            <th scope="col">Fine-tuned + ctrl.</th>
+            <th scope="col">REVEAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Cube</th><td>9/20 (45%)</td><td>15/20 (75%)</td><td>14/20 (70%)</td><td class="best">18/20 (90%)</td></tr>
+          <tr><th scope="row">Dice</th><td>8/20 (40%)</td><td>14/20 (70%)</td><td>14/20 (70%)</td><td class="best">18/20 (90%)</td></tr>
+          <tr><th scope="row">Ball</th><td>9/20 (45%)</td><td>13/20 (65%)</td><td>12/20 (60%)</td><td class="best">19/20 (95%)</td></tr>
+          <tr><th scope="row">Duck</th><td>6/20 (30%)</td><td>11/20 (55%)</td><td>10/20 (50%)</td><td class="best">15/20 (75%)</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total (80 trials)</th><td>32/80 (40.0%)</td><td>53/80 (66.25%)</td><td>50/80 (62.5%)</td><td class="best">70/80 (87.5%)</td></tr>
+        </tfoot>
+      </table>
+      </div>
+      <p class="fnote">All four systems share the same RGB-D pose estimator and physical Revo3 motor policy. Success requires stopping autonomously within 15° of the requested presentation pose (verified offline with multi-view FoundationPose) without dropping the object.</p>
+    </details>
   </div>
 </section>
 
@@ -178,7 +216,7 @@
       <div class="lp-head">
         <p class="eyebrow">How it works</p>
         <h2 class="hx">Two visual rates. <br>One closed loop.</h2>
-        <p class="lede">A slow semantic agent decides where to look and binds the target; a fast geometric controller tracks and holds the object every step.</p>
+        <p class="lede">The agent chooses where to look and identifies the target. Between decisions, a fast controller tracks the object and adjusts the grasp.</p>
       </div>
       <svg class="lp-svg h" viewBox="0 0 1060 310" aria-hidden="true">
         <defs>
@@ -223,7 +261,7 @@
         <path class="lp-ar" d="M932 78V32H127V76" marker-end="url(#ahG)"/>
         <text class="s" x="530" y="24" text-anchor="middle">Fresh RGB view after each physical roll → next agent decision</text>
         <path class="lp-fast-ar" d="M998 238V268H866V240" marker-end="url(#ahB)"/>
-        <text class="lp-bl" x="932" y="294" text-anchor="middle">Local controllers absorb ~5 s VLM latency without drops</text>
+        <text class="lp-bl" x="1040" y="294" text-anchor="end">Grasp corrections continue during inference</text>
       </svg>
 
       <svg class="lp-svg v" viewBox="0 0 340 620" aria-hidden="true">
@@ -266,7 +304,7 @@
       <div class="cx" data-chart="q3" role="img" aria-label="Paired Q3 visual exploration ablations showing strong gains from continued feedback, fresh views, and adaptive inspection."></div>
     </article>
     <article class="wtile">
-      <h3 class="k">Waiting control prevents drops</h3>
+      <h3 class="k">Grasp corrections reduce drops</h3>
       <span class="v">86.7% <small>104/120</small></span>
       <p><b>Learned slowing plus joint correction</b> raises cube success from 60.8% to 86.7% across three seeds, cutting wait-stage drops from 24 to 5 while bridging ~5 s VLM latency.</p>
       <div class="cx" data-chart="q2" role="img" aria-label="Stacked outcome bar chart for Q2 waiting controller ablation across 120 cube trials per policy."></div>
@@ -287,16 +325,16 @@
 <!-- CROSS-OBJECT & REMAPPING RESULTS -->
 <section class="sec band" id="results">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Six objects · Two mappings</p>
-    <h2 class="hx rv">70.4%. 65.8%. <br>Mapping moves, exploration holds.</h2>
-    <p class="lede rv">When the target-to-skill mapping is deliberately shuffled, fine-tuned VLMs collapse from 44.2% to 10.0%. <b>REVEAL holds 65.8% because it looks instead of memorizing.</b></p>
+    <p class="eyebrow rv">Six simulated objects</p>
+    <h2 class="hx rv">What happens when the mapping changes?</h2>
+    <p class="lede rv">We shuffled which motor skill presents each mark while keeping the marks on the objects. REVEAL averaged <b>70.4% on the original mapping and 65.8% after the change</b>. The strongest baseline on the changed mapping reached 25.4%.</p>
   </div>
   <div class="wrap-mid">
     <figure class="sc rv">
       <div class="sc-head">
         <div>
           <p class="sc-h">Six-object completion rate (%)</p>
-          <p class="sc-sub">40 scheduled trials per object and mapping (1,440 trials total)</p>
+          <p class="sc-sub">40 trials scheduled per object, mapping and method. The mean weights all six objects equally.</p>
         </div>
         <div class="seg" id="q1Seg" role="group" aria-label="Target mapping">
           <button type="button" data-mode="orig" aria-pressed="true">Original mapping</button>
@@ -310,35 +348,10 @@
           <span><i style="background:#7ab0c2"></i>Fine-tuned + ctrl.</span>
           <span><i style="background:#1b5e72"></i><b style="color:var(--ink)">REVEAL</b></span>
         </div>
-        <div class="cx" id="q1Chart" style="aspect-ratio:960/330"></div>
+        <div class="cx" id="q1Chart"></div>
       </div>
-      <figcaption class="sc-cap">On the changed mapping, Dice collapses to 0.0% for fine-tuned baselines while REVEAL reaches 65.0%. Bilingual English/Chinese evaluations (2,160 trials across cube, duck, and hedgehog) show consistent gains under paraphrased prompts.</figcaption>
+      <figcaption class="sc-cap">Three service failures excluded the corresponding matched trials for all four methods. The paper reports results on the 477 remaining cases per method.</figcaption>
     </figure>
-
-    <div class="ftile rv">
-      <table class="ftable">
-        <caption>Physical Revo3 hand task completion (20 trials per object and method)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Object</th>
-            <th scope="col">Rule</th>
-            <th scope="col">Fine-tuned</th>
-            <th scope="col">Fine-tuned + ctrl.</th>
-            <th scope="col">REVEAL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Cube</th><td>9/20 (45%)</td><td>15/20 (75%)</td><td>14/20 (70%)</td><td class="best">18/20 (90%)</td></tr>
-          <tr><th scope="row">Dice</th><td>8/20 (40%)</td><td>14/20 (70%)</td><td>14/20 (70%)</td><td class="best">18/20 (90%)</td></tr>
-          <tr><th scope="row">Ball</th><td>9/20 (45%)</td><td>13/20 (65%)</td><td>12/20 (60%)</td><td class="best">19/20 (95%)</td></tr>
-          <tr><th scope="row">Duck</th><td>6/20 (30%)</td><td>11/20 (55%)</td><td>10/20 (50%)</td><td class="best">15/20 (75%)</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row">Total (80 trials)</th><td>32/80 (40.0%)</td><td>53/80 (66.25%)</td><td>50/80 (62.5%)</td><td class="best">70/80 (87.5%)</td></tr>
-        </tfoot>
-      </table>
-      <p class="fnote">All four systems share the same RGB-D pose estimator and physical Revo3 motor policy. Success requires stopping autonomously within 15° of the requested presentation pose (verified offline with multi-view FoundationPose) without dropping the object.</p>
-    </div>
 
     <figure class="figcard rv">
       <img src="media/figures/sim_real.png" alt="Six simulated evaluation objects and four real-robot execution sequences on the Revo3 hand." loading="lazy">
@@ -347,30 +360,10 @@
   </div>
 </section>
 
-<!-- SIDE BY SIDE -->
-<section class="sec" id="side">
-  <div class="wrap-mid">
-    <h2 class="hl-head rv">Side by side.</h2>
-    <div class="ctable rv">
-      <div class="ccols">
-        <div><h3>Fine-tuned VLM</h3><p>strongest non-agentic baseline</p></div>
-        <div><h3 class="acc">REVEAL</h3><p>agentic exploration + local control</p></div>
-      </div>
-      <div class="crow"><h4>Decision strategy</h4><div class="ccols"><div>Direct label-to-skill prediction from view</div><div>Active inspection, target binding &amp; verification</div></div></div>
-      <div class="crow"><h4>Six-object simulation (original mapping)</h4><div class="ccols"><div><b>44.2%</b>mean completion</div><div class="acc"><b>70.4%</b>+26.2 pts across six objects</div></div></div>
-      <div class="crow"><h4>Six-object simulation (changed mapping)</h4><div class="ccols"><div><b>10.0%</b>collapses when mapping moves</div><div class="acc"><b>65.8%</b>+55.8 pts over fine-tuned</div></div></div>
-      <div class="crow"><h4>Physical Revo3 hand (4 objects, 80 trials)</h4><div class="ccols"><div><b>66.25%</b>53 / 80 trials</div><div class="acc"><b>87.5%</b>70 / 80 trials · leads every object</div></div></div>
-      <div class="crow"><h4>Wait-stage stability (cube, 120 trials)</h4><div class="ccols"><div><b>60.8%</b>24 wait drops without controller</div><div class="acc"><b>86.7%</b>5 wait drops with slowing + correction</div></div></div>
-      <div class="crow"><h4>Real-image pose recall under occlusion</h4><div class="ccols"><div><b>40.7%</b>ViserDex-style RGB-only</div><div class="acc"><b>87.3%</b>RGB-D keypoint fusion (1,000 frames)</div></div></div>
-    </div>
-    <div class="sticky-cta"><a href="paper/REVEAL.pdf" target="_blank" rel="noopener">Full protocols and statistical tests in the paper <span aria-hidden="true">›</span></a></div>
-  </div>
-</section>
-
 <!-- FAQ -->
-<section class="sec band" id="faq">
+<section class="sec" id="faq">
   <div class="wrap">
-    <h2 class="hl-head rv">Questions? Answers.</h2>
+    <h2 class="hl-head rv">Frequently asked questions.</h2>
     <div class="faq-top">
       <button class="faq-all" id="faqAll" type="button" aria-expanded="false">Expand all <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>

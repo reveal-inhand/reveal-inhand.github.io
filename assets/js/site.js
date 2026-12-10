@@ -85,70 +85,79 @@
   const hlPager = $("#hlPager");
   const hlPlay = $("#hlPlay");
   const hlPlayIcon = $("#hlPlayIcon");
-  if (hlTrack && hlPager && hlPlay) {
+  if (hlTrack && hlPager && hlPlay && hlPlayIcon) {
     const cards = $$(".hcard", hlTrack);
+    const videos = cards.map((card) => $("video", card));
     let idx = 0;
-    let playing = !reduced;
-    let raf = 0;
-    let startTs = performance.now();
+    let wantsPlayback = !reduced;
+    let inView = false;
 
-    const dots = cards.map((_, i) => {
+    const dots = cards.map((card, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "dot" + (i === 0 ? " on" : "");
-      b.setAttribute("aria-label", `Highlight ${i + 1}`);
-      b.innerHTML = "<i></i>";
+      b.setAttribute("aria-current", String(i === idx));
+      b.textContent = card.dataset.label;
+      b.append(document.createElement("i"));
       b.addEventListener("click", () => goTo(i, true));
       hlPager.appendChild(b);
       return b;
     });
 
-    const syncVideos = () => {
-      cards.forEach((c, i) => {
-        const v = $("video", c);
-        if (!v) return;
-        if (i === idx && playing) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      });
+    const updatePlayButton = () => {
+      hlPlayIcon.setAttribute("d", wantsPlayback ? PAUSE_PATH : PLAY_PATH);
+      hlPlay.setAttribute("aria-label", wantsPlayback ? "Pause highlights" : "Play highlights");
     };
 
-    const goTo = (next, user = false) => {
-      idx = (next + cards.length) % cards.length;
-      dots.forEach((d, i) => {
-        d.classList.toggle("on", i === idx);
-        d.style.setProperty("--p", i < idx ? "1" : "0");
-      });
-      if (user) {
+    const syncPlayback = () => {
+      const video = videos[idx];
+      if (!video) return;
+      if (wantsPlayback && inView && !document.hidden) {
+        video.play().catch((error) => {
+          if (error.name !== "AbortError" && video === videos[idx] && inView && !document.hidden) {
+            wantsPlayback = false;
+            updatePlayButton();
+          }
+        });
+      } else {
+        video.pause();
+      }
+    };
+
+    const goTo = (next, scrollToCard) => {
+      if (next !== idx) {
+        videos[idx].pause();
+        idx = next;
+        videos[idx].currentTime = 0;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("on", i === idx);
+          dot.setAttribute("aria-current", String(i === idx));
+          dot.style.setProperty("--p", i < idx ? "1" : "0");
+        });
+        syncPlayback();
+      }
+      if (scrollToCard) {
         hlTrack.scrollTo({ left: cards[idx].offsetLeft - cards[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
       }
-      startTs = performance.now();
-      syncVideos();
     };
 
-    const tick = (now) => {
-      if (playing) {
-        const dwell = parseFloat(cards[idx].dataset.dwell || "8") * 1000;
-        const p = Math.min(1, (now - startTs) / dwell);
-        dots[idx].style.setProperty("--p", p.toFixed(4));
-        if (p >= 1) {
-          const next = (idx + 1) % cards.length;
-          hlTrack.scrollTo({ left: cards[next].offsetLeft - cards[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
-          goTo(next, false);
+    videos.forEach((video, i) => {
+      video.addEventListener("timeupdate", () => {
+        if (i === idx && video.duration > 0) {
+          dots[i].style.setProperty("--p", String(video.currentTime / video.duration));
         }
-      }
-      raf = requestAnimationFrame(tick);
-    };
+      });
+      video.addEventListener("ended", () => {
+        if (i === idx && wantsPlayback && inView && !document.hidden) {
+          goTo((i + 1) % cards.length, true);
+        }
+      });
+    });
 
     hlPlay.addEventListener("click", () => {
-      playing = !playing;
-      hlPlayIcon.setAttribute("d", playing ? PAUSE_PATH : PLAY_PATH);
-      hlPlay.setAttribute("aria-label", playing ? "Pause highlights" : "Play highlights");
-      startTs = performance.now();
-      syncVideos();
+      wantsPlayback = !wantsPlayback;
+      updatePlayButton();
+      syncPlayback();
     });
 
     let scrollTimer = 0;
@@ -165,12 +174,29 @@
       }, 120);
     }, { passive: true });
 
-    if (playing) {
-      syncVideos();
-      raf = requestAnimationFrame(tick);
+    const setInView = (visible) => {
+      if (inView === visible) return;
+      inView = visible;
+      syncPlayback();
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        setInView(entry.intersectionRatio >= 0.25);
+      }, { threshold: 0.25 });
+      observer.observe(hlTrack);
     } else {
-      hlPlayIcon.setAttribute("d", PLAY_PATH);
+      const checkVisibility = () => {
+        const rect = hlTrack.getBoundingClientRect();
+        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+        setInView(visibleHeight >= rect.height * 0.25);
+      };
+      window.addEventListener("scroll", checkVisibility, { passive: true });
+      window.addEventListener("resize", checkVisibility);
+      checkVisibility();
     }
+    document.addEventListener("visibilitychange", syncPlayback);
+    updatePlayButton();
   }
 
   /* 5. Real-hand interactive viewer (4 objects + scrubber) */
@@ -192,10 +218,10 @@
     let seeking = false;
 
     const META = {
-      dice: { name: "Dice", task: "Instruction: Turn the four-dot face up.", score: "18/20 (90%) vs. 14/20 fine-tuned" },
-      cube: { name: "Letter cube", task: "Instruction: Turn the B face up.", score: "18/20 (90%) vs. 15/20 fine-tuned" },
-      ball: { name: "Marked ball", task: "Instruction: Turn the blue triangle up. (sequential)", score: "19/20 (95%) vs. 13/20 fine-tuned" },
-      duck: { name: "Duck", task: "Instruction: Turn the duck belly up.", score: "15/20 (75%) vs. 11/20 fine-tuned" }
+      dice: { name: "Die", task: "Turn the four-dot face up.", score: "18/20 (90%) vs. 14/20 fine-tuned" },
+      cube: { name: "Letter cube", task: "Turn the B face up.", nextTask: "Turn the C face up.", switchAt: 186 / 30, score: "18/20 (90%) vs. 15/20 fine-tuned" },
+      ball: { name: "Marked ball", task: "Turn the blue triangle up.", nextTask: "Turn the blue circle up.", switchAt: 593 / 30, score: "19/20 (95%) vs. 13/20 fine-tuned" },
+      duck: { name: "Duck", task: "Turn the duck belly up.", nextTask: "Point the duck’s beak to the right.", switchAt: 179 / 30, score: "15/20 (75%) vs. 11/20 fine-tuned" }
     };
 
     const setPlayIcon = (isPlaying) => {
@@ -214,12 +240,14 @@
       }
       rtrackFill.style.setProperty("--f", frac.toFixed(4));
       scrubOut.innerHTML = `<span class="so-m">${META[activeKey].name}</span> ${t.toFixed(1)} s / ${dur.toFixed(1)} s`;
-      stageRead.textContent = META[activeKey].score;
-      stageTask.textContent = META[activeKey].task;
+      const demo = META[activeKey];
+      const instruction = demo.nextTask && t >= demo.switchAt ? demo.nextTask : demo.task;
+      if (stageTask.textContent !== instruction) stageTask.textContent = instruction;
     };
 
     const selectLayer = (key, autoplay = true) => {
       activeKey = key;
+      stageRead.textContent = META[key].score;
       chips.forEach((c) => {
         const open = c.dataset.layer === key;
         c.toggleAttribute("data-open", open);
@@ -282,7 +310,7 @@
           }
         }
       }, { threshold: 0.25 });
-      rio.observe($("#robot"));
+      rio.observe($("#robotStage"));
     }
   }
 
@@ -467,17 +495,17 @@
     const data = Q1_DATA[mode];
     const W = 960, H = 330, padL = 44, padR = 16, baseY = 282, topY = 26, chartH = baseY - topY;
     const colW = (W - padL - padR) / data.length;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Q1 six-object completion rate chart">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
     [0, 25, 50, 75, 100].forEach((v) => {
       const y = baseY - (v / 100) * chartH;
       svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 0 ? '#1d1d1f' : '#e5e5ea'}" stroke-width="${v === 0 ? 1.2 : 1}"/>`;
       svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" style="font:500 11px var(--mono);fill:#6e6e73">${v}%</text>`;
     });
     const series = [
-      { key: "rule", color: "#c7c7cc" },
-      { key: "ft", color: "#8e8e93" },
-      { key: "ftc", color: "#7ab0c2" },
-      { key: "rev", color: "#1b5e72" }
+      { key: "rule", label: "Rule VLM", color: "#c7c7cc" },
+      { key: "ft", label: "Fine-tuned VLM", color: "#8e8e93" },
+      { key: "ftc", label: "Fine-tuned + ctrl.", color: "#7ab0c2" },
+      { key: "rev", label: "REVEAL", color: "#1b5e72" }
     ];
     const bw = 20, gap = 4, grpW = series.length * bw + (series.length - 1) * gap;
     data.forEach((d, i) => {
@@ -499,7 +527,20 @@
       svg += `<text x="${cx.toFixed(1)}" y="${baseY + 24}" text-anchor="middle" style="font:${d.mean ? 700 : 500} 13px var(--text);fill:#1d1d1f">${d.obj}</text>`;
     });
     svg += `</svg>`;
-    q1El.innerHTML = svg;
+    const mapping = mode === "orig" ? "Original mapping" : "Changed mapping";
+    const columns = series.map(({ label }) => `<th scope="col">${label}</th>`).join("");
+    const rows = data.map((row) => {
+      const cells = series.map(({ key }) => `<td>${row[key].toFixed(1)}</td>`).join("");
+      return `<tr><th scope="row">${row.obj}</th>${cells}</tr>`;
+    }).join("");
+    q1El.innerHTML = `${svg}
+      <div class="q1-table-wrap">
+        <table class="q1-table">
+          <caption class="sr">${mapping}. Completion rate in percent.</caption>
+          <thead><tr><th scope="col">Object</th>${columns}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
   };
 
   if (q1Seg) {
