@@ -38,8 +38,8 @@ const objects = {
     score: 15,
     duration: 12,
     lines: [
-      [0, "Turn the duck *belly up.*", "让小黄鸭*肚皮朝上*。"],
-      [179, "Point the duck’s *beak to the right.*", "让小黄鸭*嘴朝右*。"],
+      [0, "Let the duck show its *belly.*", "让小黄鸭*露出腹部*。"],
+      [179, "The duck’s *beak should point right.*", "*鸭嘴*朝向右侧。"],
     ],
   },
   cube: {
@@ -47,23 +47,23 @@ const objects = {
     score: 18,
     duration: 12.6,
     lines: [
-      [0, "Turn the *B* face up.", "把字母 *B* 那面转到上面。"],
-      [186, "Turn the *C* face up.", "把字母 *C* 那面转到上面。"],
+      [0, "Bring the *B* face into view.", "把字母 *B* 面翻出来。"],
+      [186, "Switch the cube to *C*.", "切换到字母 *C* 面。"],
     ],
   },
   dice: {
     name: "Die",
     score: 18,
     duration: 4.933,
-    lines: [[0, "Turn the *four-dot* face up.", "把*四点*那面转到上面。"]],
+    lines: [[0, "Find the *four-dot* face.", "请找出骰子的*四点面*。"]],
   },
   ball: {
     name: "Marked ball",
     score: 19,
     duration: 26.067,
     lines: [
-      [0, "Turn the blue *triangle* up.", "把蓝色*三角形*转到上面。"],
-      [593, "Turn the blue *circle* up.", "把蓝色*圆形*转到上面。"],
+      [0, "Locate the blue *triangle*.", "找出球面上的蓝色*三角形*。"],
+      [593, "Show the blue *circle*.", "让蓝色*圆形*出现在上方。"],
     ],
   },
 };

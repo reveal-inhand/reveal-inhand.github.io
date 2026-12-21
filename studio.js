@@ -43,7 +43,7 @@
       img.failed = true;
       if (frame === i) sync();
     };
-    img.src = "die/" + i + ".webp?v=grip2";
+    img.src = "die/" + i + ".webp?v=grip3";
     return img;
   }
   function buffer() {
