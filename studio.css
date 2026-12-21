@@ -6,7 +6,7 @@
   --muted: #5d6471;
   --sky: #2967bb;
   --blue: #165cab;
-  --orange: #ce2718;
+  --orange: #8b542c;
   --gutter: max(6.1vw, (100vw - 1790px)/2);
   color-scheme: light;
 }
@@ -356,7 +356,7 @@ footer {
 }
 /* One horizontal product shot, with the four views on an independent timeline. */
 :root {
-  --accent: #d02919;
+  --accent: #8b542c;
   --brand: clamp(50px, 4.15vw, 68px);
   --header: clamp(84px, 6.7vw, 114px);
   --hair: #e0e1e3;
@@ -1283,7 +1283,7 @@ footer {
 #cues button:hover i,
 #cues button[aria-pressed="true"] i {
   background: var(--accent);
-  box-shadow: 0 0 0 4px #d0291912;
+  box-shadow: 0 0 0 4px #8b542c12;
 }
 #cues button[aria-pressed="true"] small {
   color: var(--accent);
